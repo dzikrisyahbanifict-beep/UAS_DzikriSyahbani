@@ -1,19 +1,13 @@
-# Bug Report POS Minimart
+# Temuan Bug POS Minimart
 
-## 1. Tujuan
-Dokumen ini digunakan untuk mencatat kesalahan atau masalah yang ditemukan selama pengujian aplikasi POS Minimart.
+Setelah melakukan pemeriksaan source code, ditemukan beberapa bagian yang perlu diperhatikan.
 
-## 2. Daftar Temuan
-
-| No. | Fitur | Masalah yang Ditemukan | Status |
+| No. | File | Temuan | Keterangan |
 |---|---|---|---|
-| 1 | Login | Belum dilakukan pengujian | Belum diuji |
-| 2 | Data Barang | Belum dilakukan pengujian | Belum diuji |
-| 3 | Penjualan | Belum dilakukan pengujian | Belum diuji |
-| 4 | Stok | Belum dilakukan pengujian | Belum diuji |
+| 1 | install.php | Password akun default masih menggunakan password sederhana | Perlu peningkatan keamanan |
+| 2 | config/config.php | URL aplikasi masih menggunakan localhost | Perlu disesuaikan dengan alamat aplikasi |
+| 3 | penjualan.php | Validasi stok di server perlu diperiksa | Untuk mencegah penjualan melebihi stok |
+| 4 | penjualan.php | Belum ditemukan validasi CSRF | Perlu penambahan perlindungan |
+| 5 | models/Penjualan.php | Nomor transaksi menggunakan perhitungan jumlah transaksi harian | Berpotensi terjadi nomor duplikat |
 
-## 3. Catatan
-
-Temuan bug akan ditambahkan setelah aplikasi dijalankan dan dilakukan pengujian secara langsung.
-
-Setiap masalah yang ditemukan akan dianalisis untuk menentukan penyebab dan cara memperbaikinya.
+Catatan: Temuan akan diuji kembali secara langsung sebelum dilakukan perbaikan.
